@@ -26,6 +26,7 @@
 #include "esp_log.h"
 #include "lvgl.h"
 #include "driver/usb_serial_jtag.h"
+#include "driver/uart.h"
 
 /*project includes*/
 #include "ui.h"
@@ -77,7 +78,7 @@ static void dummy_touch_read(lv_indev_t * indev, lv_indev_data_t * data)
 /***************************************************************************************************************************
  * PUBLIC FUNCTION DEFINITIONS
  ***************************************************************************************************************************/
-
+/*
 void app_main(void)
 {
     // Configure USB SERIAL JTAG for Serial Comms to SimHub
@@ -88,6 +89,22 @@ void app_main(void)
 
     ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb_serial_jtag_config));
     ESP_LOGI("usb_serial_jtag", "USB_SERIAL_JTAG init done");
+*/
+void app_main(void)
+{
+    // Configure UART0 for Serial Comms to SimHub
+    const uart_config_t uart_config = {
+        .baud_rate = 115200,
+        .data_bits = UART_DATA_8_BITS,
+        .parity = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    
+    ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0, USB_JTAG_UART_BUFF_SIZE * 2, 0, 0, NULL, 0));
+    ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &uart_config));
+    ESP_LOGI("UART", "UART0 init done");
 
     ESP_LOGI(TAG, "Install RGB LCD panel driver");
     esp_lcd_panel_handle_t* panel_handle_p = st7262_lcd_init();

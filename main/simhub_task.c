@@ -4,6 +4,7 @@
 /*project includes*/
 #include "simhub_task.h"
 #include "simhub_data.h"
+#include "driver/uart.h"
 
 /*System/ESP IDF Includes*/
 #include <stdio.h>
@@ -109,7 +110,7 @@ static bool wait_for_sync(void) {
 
     while (1) {
         char c;
-        int len = usb_serial_jtag_read_bytes(&c, 1, 50 / portTICK_PERIOD_MS);
+        int len = uart_read_bytes(UART_NUM_0, &c, 1, 1000 / portTICK_PERIOD_MS);
         if (len <= 0) {
             return false; // timeout
         }
@@ -195,7 +196,7 @@ static bool parse_simhub_packet(simhub_data_t *simhub_data) {
 
     while (field_idx < total_fields) {
         char c;
-        int len = usb_serial_jtag_read_bytes(&c, 1, 20 / portTICK_PERIOD_MS);
+        int len = uart_read_bytes(UART_NUM_0, &c, 1, 500 / portTICK_PERIOD_MS);
         if (len <= 0) return false;
 
         if (c == ';') {
