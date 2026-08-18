@@ -1,5 +1,5 @@
 #ifndef UI_UPDATE_TASK_H
-#define UI_UPDATE_TASK_h
+#define UI_UPDATE_TASK_H
 
 /***************************************************************************************************************************
  * INCLUDE SECTION
