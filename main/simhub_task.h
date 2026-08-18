@@ -1,5 +1,5 @@
 #ifndef SIMHUB_TASK_H
-#define SIMHUB_TASK_h
+#define SIMHUB_TASK_H
 
 /***************************************************************************************************************************
  * INCLUDE SECTION
